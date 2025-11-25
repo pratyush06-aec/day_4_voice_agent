@@ -1,214 +1,194 @@
-# AI Voice Agents Challenge - Starter Repository
+🎙️ Day-4-of-Murf-Falcon-AI
 
-Welcome to the **AI Voice Agents Challenge** by [murf.ai](https://murf.ai)!
+🎓 Teach-the-Tutor: Active Recall Learning Coach
 
-## About the Challenge
+Welcome to Day 4 of the 10 Days of Voice Agents 2025 🚀!
+Today’s mission: Transform your voice agent into an Active Recall Tutor that teaches concepts, quizzes the user, and then asks them to teach it back — evaluating how well they understood!
 
-We just launched **Murf Falcon** – the consistently fastest TTS API, and you're going to be among the first to test it out in ways never thought before!
+✅ Day 4 Objective
 
-**Build 10 AI Voice Agents over the course of 10 Days** along with help from our devs and the community champs, and win rewards!
+Build a real-time learning coach that:
 
-### How It Works
+✅ Supports three interactive learning modes
+✅ Uses a course content JSON file to drive responses
+✅ Explains concepts in Learn mode
+✅ Asks concept questions in Quiz mode
+✅ Listens and evaluates user explanations in Teach-Back mode
+✅ Allows switching modes naturally through voice
+✅ Uses Murf voices to differentiate roles
 
-- One task to be provided everyday along with a GitHub repo for reference
-- Build a voice agent with specific personas and skills
-- Post on GitHub and share with the world on LinkedIn!
+This agent doesn’t just lecture — it engages, challenges, and reflects.
 
-## Repository Structure
+🎭 Persona — Active Recall Tutor
 
-This is a **monorepo** that contains both the backend and frontend for building voice agent applications. It's designed to be your starting point for each day's challenge task.
+Your agent should:
 
-```
-falcon-tdova-nov25-livekit/
-├── backend/          # LiveKit Agents backend with Murf Falcon TTS
-├── frontend/         # React/Next.js frontend for voice interaction
-├── start_app.sh      # Convenience script to start all services
-└── README.md         # This file
-```
+🗣️ Greet the user and ask what concept they want
+🎚️ Ask which mode they prefer — learn, quiz, or teach-back
+📘 Use content from JSON, not memorized responses
+🧠 Adapt based on user choice
+🔁 Allow switching modes anytime
 
-### Backend
+Tone example:
 
-The backend is based on [LiveKit's agent-starter-python](https://github.com/livekit-examples/agent-starter-python) with modifications to integrate **Murf Falcon TTS** for ultra-fast, high-quality voice synthesis.
+“Would you like to learn, be quizzed, or teach the concept back to me?”
 
-**Features:**
+🎛️ The Three Learning Modes
+✅ 1) Learn Mode
 
-- Complete voice AI agent framework using LiveKit Agents
-- Murf Falcon TTS integration for fastest text-to-speech
-- LiveKit Turn Detector for contextually-aware speaker detection
-- Background voice cancellation
-- Integrated metrics and logging
-- Complete test suite with evaluation framework
-- Production-ready Dockerfile
+Agent should:
 
-[→ Backend Documentation](./backend/README.md)
+📖 Explain concepts using the summary field
+🧩 Add small clarifications or examples
+🎤 Speak clearly and concisely
+🎙️ Uses Murf Falcon Voice – Matthew
 
-### Frontend
+✅ 2) Quiz Mode
 
-The frontend is based on [LiveKit's agent-starter-react](https://github.com/livekit-examples/agent-starter-react), providing a modern, beautiful UI for interacting with your voice agents.
+Agent should:
 
-**Features:**
+❓ Ask questions from sample_question
+🎯 Wait for the user’s answer
+🔍 Ask follow-ups to assess depth
+✅ Give supportive feedback
+🎙️ Uses Murf Falcon Voice – Alicia
 
-- Real-time voice interaction with LiveKit Agents
-- Camera video streaming support
-- Screen sharing capabilities
-- Audio visualization and level monitoring
-- Light/dark theme switching
-- Highly customizable branding and UI
+✅ 3) Teach-Back Mode
 
-[→ Frontend Documentation](./frontend/README.md)
+Agent should:
 
-## Quick Start
+🎤 Ask user to explain the topic in their own words
+👂 Listen attentively
+📝 Evaluate clarity, correctness, completeness
+💡 Suggest improvements
+🎙️ Uses Murf Falcon Voice – Ken
 
-### Prerequisites
+📚 Course Content File
 
-Make sure you have the following installed:
+Stored at:
 
-- Python 3.9+ with [uv](https://docs.astral.sh/uv/) package manager
-- Node.js 18+ with pnpm
-- [LiveKit CLI](https://docs.livekit.io/home/cli/cli-setup) (optional but recommended)
-- [LiveKit Server](https://docs.livekit.io/home/self-hosting/local/) for local development
+shared-data/day4_tutor_content.json
 
-### 1. Clone the Repository
+Example structure:
+[
+  {
+    "id": "variables",
+    "title": "Variables",
+    "summary": "Variables store values so you can reuse them later...",
+    "sample_question": "What is a variable and why is it useful?"
+  },
+  {
+    "id": "loops",
+    "title": "Loops",
+    "summary": "Loops let you repeat an action multiple times...",
+    "sample_question": "Explain the difference between a for loop and a while loop."
+  }
+]
 
-```bash
-git clone <your-repo-url>
-cd falcon-tdova-nov25-livekit
-```
 
-### 2. Backend Setup
+✅ Human-readable
+✅ Easily extendable
+✅ Drives all learning behavior
 
-```bash
-cd backend
+🔁 Mode Switching
 
-# Install dependencies
-uv sync
+Users can change direction anytime:
 
-# Copy environment file and configure
-cp .env.example .env.local
+“Let’s switch to quiz mode.”
+“Teach-back for loops.”
+“Can we go back to learning variables?”
 
-# Edit .env.local with your credentials:
-# - LIVEKIT_URL
-# - LIVEKIT_API_KEY
-# - LIVEKIT_API_SECRET
-# - MURF_API_KEY (for Falcon TTS)
-# - GOOGLE_API_KEY (for Gemini LLM)
-# - DEEPGRAM_API_KEY (for Deepgram STT)
+Agent must:
 
-# Download required models
-uv run python src/agent.py download-files
-```
+✅ Detect new request
+✅ Confirm mode switch
+✅ Continue smoothly
 
-For LiveKit Cloud users, you can automatically populate credentials:
+📍 Where to Make Changes
+✅ Backend
 
-```bash
-lk cloud auth
-lk app env -w -d .env.local
-```
+backend/src/agent.py
 
-### 3. Frontend Setup
+You will:
 
-```bash
-cd frontend
+✅ Load tutor content JSON
+✅ Pass content into Assistant class
+✅ Add concept lookup helpers
+✅ Add get_concept_summary and get_sample_question tools
+✅ Update system prompt with mode flow instructions
+✅ Route behavior based on user mode selection
 
-# Install dependencies
-pnpm install
+✅ TTS Voice Assignment
 
-# Copy environment file and configure
-cp .env.example .env.local
+You may optionally switch Murf voices dynamically per mode.
 
-# Edit .env.local with the same LiveKit credentials
-```
+✅ Voice Pipeline Reminder
 
-### 4. Run the Application
+User 🎤 → Deepgram STT → Gemini → Murf TTS → Audio 🔊
 
-#### Install livekit server
+✨ Silero VAD handles turn-taking
 
-```bash
-brew install livekit
-```
+✅ Frontend
 
-You have two options:
+Optional — but may display:
 
-#### Option A: Use the convenience script (runs everything)
+✅ Current mode
+✅ Current concept
+✅ Transcript history
 
-```bash
-# From the root directory
-chmod +x start_app.sh
-./start_app.sh
-```
+Not required for task completion.
 
-This will start:
+🔧 Suggested Implementation Steps
 
-- LiveKit Server (in dev mode)
-- Backend agent (listening for connections)
-- Frontend app (at http://localhost:3000)
+✅ Step 1 — Add course JSON file
+✅ Step 2 — Load content into backend
+✅ Step 3 — Add lookup tools for summary & sample question
+✅ Step 4 — Update system prompt with mode logic
+✅ Step 5 — Track concept + mode through conversation
+✅ Step 6 — Enable natural mode switching
+✅ Step 7 — Test each mode independently
+✅ Step 8 — Test switching mid-session
 
-#### Option B: Run services individually
+🧪 How to Test
+✅ Test Learn Mode
 
-```bash
-# Terminal 1 - LiveKit Server
-livekit-server --dev
+User:
+“Teach me about variables.”
 
-# Terminal 2 - Backend Agent
-cd backend
-uv run python src/agent.py dev
+Agent should explain using JSON summary.
 
-# Terminal 3 - Frontend
-cd frontend
-pnpm dev
-```
+✅ Test Quiz Mode
 
-Then open http://localhost:3000 in your browser!
+User:
+“Quiz me on loops.”
 
-## Daily Challenge Tasks
+Agent should ask sample question and follow-ups.
 
-Each day, you'll receive a new task that builds upon your voice agent. The tasks will help you:
+✅ Test Teach-Back Mode
 
-- Implement different personas and conversation styles
-- Add custom tools and capabilities
-- Integrate with external APIs
-- Build domain-specific agents (customer service, tutoring, etc.)
-- Optimize performance and user experience
+User:
+“Let me explain variables.”
 
-**Stay tuned for daily task announcements!**
+Agent should listen, assess, and give feedback.
 
-## Documentation & Resources
+✅ Test Mode Switching
 
-- [Murf Falcon TTS Documentation](https://murf.ai/api/docs/text-to-speech/streaming)
-- [LiveKit Agents Documentation](https://docs.livekit.io/agents)
-- [Original Backend Template](https://github.com/livekit-examples/agent-starter-python)
-- [Original Frontend Template](https://github.com/livekit-examples/agent-starter-react)
+User:
+“Okay now quiz me.”
+“Let’s switch to teach-back.”
 
-## Testing
+Agent must respond fluidly.
 
-The backend includes a comprehensive test suite:
+🚀 Day 4 of #10DaysofAIVoiceAgents — I Built an Active Recall Tutor!
 
-```bash
-cd backend
-uv run pytest
-```
+🎓 My agent can now:
 
-Learn more about testing voice agents in the [LiveKit testing documentation](https://docs.livekit.io/agents/build/testing/).
+✅ Explain concepts clearly
+✅ Quiz based on stored content
+✅ Evaluate user explanations
+✅ Switch modes naturally
+✅ Use JSON to drive knowledge
 
-## Contributing & Community
 
-This is a challenge repository, but we encourage collaboration and knowledge sharing!
-
-- Share your solutions and learnings on GitHub
-- Post about your progress on LinkedIn
-- Join the [LiveKit Community Slack](https://livekit.io/join-slack)
-- Connect with other challenge participants
-
-## License
-
-This project is based on MIT-licensed templates from LiveKit and includes integration with Murf Falcon. See individual LICENSE files in backend and frontend directories for details.
-
-## Have Fun!
-
-Remember, the goal is to learn, experiment, and build amazing voice AI agents. Don't hesitate to be creative and push the boundaries of what's possible with Murf Falcon and LiveKit!
-
-Good luck with the challenge!
-
----
-
-Built for the AI Voice Agents Challenge by murf.ai
+#MurfAI #VoiceAI #LiveKit #Gemini #BuildInPublic
+#AIAgents #ActiveRecall #EdTech #TTS #STT #GenAI
